@@ -1,0 +1,42 @@
+{
+  "name": "distributed-job-platform",
+  "version": "1.0.0",
+  "description": "Distributed Job Processing Platform with Fastify, TypeScript, PostgreSQL, Redis, and BullMQ",
+  "main": "dist/api/server.js",
+  "scripts": {
+    "build": "tsc",
+    "format": "prettier --write src tests e2e scripts",
+    "test": "LOG_LEVEL=silent tsx --test tests/**/*.test.ts",
+    "dev:api": "tsx watch src/api/server.ts",
+    "dev:worker": "tsx watch src/worker/worker.ts",
+    "start:api": "node dist/api/server.js",
+    "start:worker": "node dist/worker/worker.js",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "start:migrate": "node dist/db/migrate.js",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test:e2e": "npm run build && tsx --test --test-concurrency=1 e2e/*.e2e.ts",
+    "load-test": "tsx scripts/load-test.ts"
+  },
+  "dependencies": {
+    "@fastify/swagger": "^9.4.2",
+    "@fastify/swagger-ui": "^5.2.1",
+    "bullmq": "^5.34.0",
+    "cron-parser": "^4.9.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "ioredis": "^5.5.0",
+    "pg": "^8.13.3",
+    "pino": "^10.4.0",
+    "undici": "^7.30.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/pg": "^8.11.11",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}
